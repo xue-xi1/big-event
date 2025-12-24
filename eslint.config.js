@@ -16,10 +16,12 @@ export default defineConfig([
     languageOptions: {
       globals: {
         ...globals.browser,
+        ElMessage: 'readonly',
+        ElMessageBox: 'readonly',
+        ElLoading: 'readonly',
       },
     },
   },
-
   js.configs.recommended,
   ...pluginVue.configs['flat/essential'],
   skipFormatting,

@@ -22,6 +22,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // normalize Element Plus import casing to avoid duplicate optimized deps on Windows
+      'Element-plus': 'element-plus',
     },
   },
 })

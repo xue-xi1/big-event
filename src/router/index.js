@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useUserStore } from '@/stores'
 
 const router = createRouter({
   // base配置项
@@ -33,6 +34,13 @@ const router = createRouter({
       ],
     },
   ],
+})
+//登录访问拦截
+router.beforeEach((to) => {
+  const userStore = useUserStore()
+  if (!userStore.token && to.path != '/login') {
+    return '/login'
+  }
 })
 
 export default router

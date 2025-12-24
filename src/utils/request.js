@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { useUserStore } from '@/stores'
-import { Elmessage } from 'Element-plus'
+import { ElMessage } from 'element-plus'
 import router from '@/router'
 
 const baseURL = 'http://big-event-vue-api-t.itheima.net'
@@ -29,7 +29,7 @@ instance.interceptors.response.use(
     if (res.data.code === 0) {
       return res
     }
-    Elmessage.error(res.data.message || '请求失败')
+    ElMessage.error(res.data.message || '请求失败')
     return Promise.reject(res.data)
   },
   (err) => {
@@ -38,7 +38,7 @@ instance.interceptors.response.use(
       router.push('login')
     }
     //默认错误
-    Elmessage.error(err.response.data.message || '请求失败')
+    ElMessage.error(err.response.data.message || '请求失败')
     return Promise.reject(err)
   },
 )
